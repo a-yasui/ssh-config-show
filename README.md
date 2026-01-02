@@ -18,7 +18,7 @@ go install sconf@latest
 Or build from source:
 
 ```bash
-git clone https://github.com/yourusername/ssh-config-show.git
+git clone https://github.com/a-yasui/ssh-config-show.git
 cd ssh-config-show
 go build -o sconf .
 ```
