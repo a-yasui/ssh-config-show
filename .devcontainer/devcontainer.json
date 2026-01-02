@@ -1,0 +1,25 @@
+{
+  "name": "Go",
+  "image": "mcr.microsoft.com/devcontainers/go:2.0.6-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go"
+      ],
+      "settings": {
+        "go.toolsManagement.autoUpdate": true,
+        "go.useLanguageServer": true,
+        "go.lintTool": "golangci-lint",
+        "editor.formatOnSave": true,
+        "[go]": {
+          "editor.defaultFormatter": "golang.go"
+        }
+      }
+    }
+  },
+  // "postCreateCommand": "go mod tidy || true",
+  "remoteUser": "vscode"
+}
