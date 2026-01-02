@@ -18,14 +18,14 @@ type HostBlock struct {
 	FilePath string
 	Patterns []string // Values after "Host"
 	Options  []Option
-	IsMatch  bool     // If true, it was a "Match" block, not "Host"
+	IsMatch  bool // If true, it was a "Match" block, not "Host"
 }
 
 // Parse reads the ssh config at path and returns a list of HostBlocks.
 // It handles "Include" directives.
 func Parse(path string) ([]HostBlock, error) {
 	path = expandPath(path)
-	
+
 	files, err := filepath.Glob(path)
 	if err != nil {
 		return nil, err
@@ -77,9 +77,7 @@ func parseFile(path string) ([]HostBlock, error) {
 
 		key := parts[0]
 		// Remove trailing colon from key if present
-		if strings.HasSuffix(key, ":") {
-			key = strings.TrimSuffix(key, ":")
-		}
+		key = strings.TrimSuffix(key, ":")
 		// Case insensitive check for keywords
 		lkey := strings.ToLower(key)
 
@@ -119,7 +117,7 @@ func parseFile(path string) ([]HostBlock, error) {
 			continue
 		}
 
-		// It's an option. 
+		// It's an option.
 		if currentBlock != nil {
 			val := strings.Join(parts[1:], " ")
 			currentBlock.Options = append(currentBlock.Options, Option{
